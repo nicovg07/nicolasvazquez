@@ -172,7 +172,7 @@ const I18N_EN = {
   'contact.subtitle': 'Industrial Design and Product Development Engineer.<br>Eager to learn and take on new challenges.',
   'contact.mail': 'Email',
   'contact.tel': 'Phone',
-  'contact.location': 'Based in Asturias, Spain · Available for full mobility',
+  'contact.location': 'Based in Asturias, Spain · Available for national and international mobility',
 
   /* --- TFG (portada) --------------------------------------------------- */
   'tfg.docTitle': 'Final Degree Project — Nicolás Vázquez García',

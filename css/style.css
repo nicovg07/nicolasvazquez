@@ -3682,6 +3682,9 @@ button.about-cta-link {
   font-weight: 300;
   color: var(--color-text-muted);
   text-align: center;
+  /* En movil el texto parte en varias lineas y dejaba "internacional" sola en
+     la ultima. Se hereda hasta el <span>, que es quien maqueta el texto. */
+  text-wrap: balance;
 }
 
 .contact-location-icon {
