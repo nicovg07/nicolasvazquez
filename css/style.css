@@ -3271,7 +3271,9 @@ button.about-cta-link {
 
 .job-tabs {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  /* Una columna por empresa: con 5 logos y 4 columnas el ultimo caia solo en
+     una segunda fila. Si se anade otra experiencia, hay que subir este numero. */
+  grid-template-columns: repeat(5, 1fr);
   gap: 16px;
   width: 100%;
 }

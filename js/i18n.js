@@ -63,6 +63,12 @@ const I18N_EN = {
   'cv.experienceTitle': 'Experience',
   'cv.experienceHint': 'click on each logo',
 
+  'cv.alesRole': 'Prototype Department — Training Placement (100 h)',
+  'cv.alesMeta': 'Nov 2026 · Gijón, Spain',
+  'cv.alesDesc': 'Prototyping for points of sale and retail spaces.',
+  'cv.alesPoint1': 'Manufacturing, assembly and fine-tuning of prototypes alongside the workshop team.',
+  'cv.alesPoint2': 'Involvement in the verification and improvement of prototypes, following the company\'s quality standards.',
+
   'cv.renaultRole': 'NEXT-GEN Intern – Renault Talent',
   'cv.renaultMeta': 'Sep 2025 – Feb 2026 · Valladolid, Spain',
   'cv.renaultDesc': 'Support for technical series-life management on the Captur and Symbioz models.',
@@ -103,6 +109,7 @@ const I18N_EN = {
 
   'cv.trainingTitle': 'Additional Training',
   'cv.training1': 'English B2',
+  'cv.trainingLvmh': 'INSIDE LVMH Certificate — Creation &amp; Branding, Retail &amp; Client Experience (2026)',
   'cv.training2': 'Michelin Soft Skills Course (2026)',
   'cv.training3': 'Driving licence and own car',
 

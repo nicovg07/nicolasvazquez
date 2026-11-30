@@ -8,7 +8,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="favicon-180.png">
-<link rel="stylesheet" href="css/style.css?v=5">
+<link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body class="page-cv">
 
@@ -85,6 +85,9 @@
     <h2 class="section-title reveal"><span data-i18n="cv.experienceTitle">Experiencia</span> <span class="section-title-hint" data-i18n="cv.experienceHint">haz clic en cada logo</span></h2>
 
     <div class="job-tabs" role="tablist" data-reveal-group>
+      <button type="button" class="job-tab" data-job-tab="ales" aria-expanded="false" aria-controls="panel-ales" aria-label="Luminosos Ales S.A.U.">
+        <img class="job-tab-logo" src="CV/Ales.webp" alt="Luminosos Ales S.A.U.">
+      </button>
       <button type="button" class="job-tab" data-job-tab="renault" aria-expanded="false" aria-controls="panel-renault" aria-label="Renault Group">
         <img class="job-tab-logo" src="CV/Renault.png" alt="Renault Group">
       </button>
@@ -95,8 +98,21 @@
         <img class="job-tab-logo" src="CV/Cosermo.png" alt="Cosermo">
       </button>
       <button type="button" class="job-tab" data-job-tab="zerotek" aria-expanded="false" aria-controls="panel-zerotek" aria-label="ZeroTeK Co.">
-        <img class="job-tab-logo" src="CV/ZeroTek.png" alt="ZeroTeK Co.">
+        <img class="job-tab-logo" src="CV/ZeroTek.webp" alt="ZeroTeK Co.">
       </button>
+    </div>
+
+    <div class="job-panel-wrap" data-job-panel="ales" id="panel-ales">
+      <div class="job-panel-inner">
+        <h3 class="job-role" data-i18n="cv.alesRole">Departamento de Prototipos — Estancia formativa (100 h)</h3>
+        <a class="job-company" href="https://alesgrupo.com/" target="_blank" rel="noopener noreferrer">Luminosos Ales S.A.U.</a>
+        <p class="job-meta" data-i18n="cv.alesMeta">Nov. 2026 · Gijón, Asturias</p>
+        <p class="job-description" data-i18n="cv.alesDesc">Prototipado para punto de venta y espacios comerciales.</p>
+        <ul class="job-points">
+          <li data-i18n="cv.alesPoint1">Fabricación, ensamblaje y puesta a punto de prototipos junto al equipo de taller.</li>
+          <li data-i18n="cv.alesPoint2">Participación en la verificación y mejora de prototipos, siguiendo los estándares de calidad de la empresa.</li>
+        </ul>
+      </div>
     </div>
 
     <div class="job-panel-wrap" data-job-panel="renault" id="panel-renault">
@@ -280,6 +296,10 @@
         <span data-i18n="cv.training1">Inglés B2</span>
       </li>
       <li class="training-item">
+        <img class="training-icon" src="CV/LVMH.png" alt="">
+        <span data-i18n="cv.trainingLvmh">INSIDE LVMH Certificate — Creation &amp; Branding, Retail &amp; Client Experience (2026)</span>
+      </li>
+      <li class="training-item">
         <img class="training-icon" src="CV/michelin.png" alt="">
         <span data-i18n="cv.training2">Curso Michelin Soft Skills (2026)</span>
       </li>
@@ -328,7 +348,7 @@
   </div>
 </footer>
 
-<script src="js/i18n.js?v=5"></script>
-<script src="js/main.js?v=5"></script>
+<script src="js/i18n.js?v=6"></script>
+<script src="js/main.js?v=6"></script>
 </body>
 </html>
