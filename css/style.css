@@ -3282,6 +3282,8 @@ button.about-cta-link {
   --rx: 0deg;
   --ry: 0deg;
   --lift: 0px;
+  /* Ajuste optico por marca: ver el bloque de .job-tab-logo. */
+  --logo: 1;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3298,11 +3300,28 @@ button.about-cta-link {
   transition-duration: 0.15s;
 }
 
+/* Cada marca tiene una proporcion distinta: Cosermo es 2,55:1 y Ales 1,25:1.
+   Con un simple "que quepa en el cuadrado" todas salen igual de ANCHAS y por
+   tanto con alturas dispares: Ales ocupaba 0,80 del hueco de alto y Cosermo
+   0,39, asi que Ales parecia el doble de grande. Lo que hay que igualar no es
+   el ancho sino la masa visual, es decir la raiz de (ancho x alto).
+
+   Regla para anadir un logo nuevo: --logo = 0,63 x raiz(proporcion), donde la
+   proporcion es ancho/alto de la TINTA del archivo (no del lienzo, que puede
+   traer margen transparente). Tope en 1, que es el hueco completo. A un logo
+   que sea un bloque de color macizo, como ZeroTeK, se le baja un 10% mas:
+   pesa mas a la vista que una marca calada del mismo tamano. */
 .job-tab-logo {
-  max-width: 100%;
-  max-height: 100%;
+  max-width: calc(var(--logo) * 100%);
+  max-height: calc(var(--logo) * 100%);
   object-fit: contain;
 }
+
+.job-tab[data-job-tab="ales"] { --logo: 0.70; }
+.job-tab[data-job-tab="renault"] { --logo: 0.93; }
+.job-tab[data-job-tab="foncueva"] { --logo: 0.78; }
+.job-tab[data-job-tab="cosermo"] { --logo: 1; }
+.job-tab[data-job-tab="zerotek"] { --logo: 0.58; }
 
 .job-tab:hover {
   --lift: -4px;
