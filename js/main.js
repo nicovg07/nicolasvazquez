@@ -57,11 +57,19 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-const currentPage = location.pathname.split('/').pop() || 'index.html';
-const projectPages = ['tfg.html', 'rail-folding-package.html', '3ds-max-rendering.html'];
+// Los enlaces van sin extension (/cv en vez de /cv.html), pero GitHub Pages
+// sirve las dos formas y pueden quedar enlaces antiguos sueltos por ahi. Se
+// reducen ambas al mismo nombre para que el menu marque bien donde estas.
+const nombrePagina = (ruta) => {
+  const sinAncla = (ruta || '').split(/[?#]/)[0];
+  return sinAncla.split('/').pop().replace(/\.html$/, '') || 'index';
+};
+
+const currentPage = nombrePagina(location.pathname);
+const projectPages = ['tfg', 'rail-folding-package', '3ds-max-rendering'];
 
 document.querySelectorAll('#site-menu a[href], #projects-menu a[href]').forEach((link) => {
-  if (link.getAttribute('href') === currentPage) {
+  if (nombrePagina(link.getAttribute('href')) === currentPage) {
     link.classList.add('is-current');
   }
 });

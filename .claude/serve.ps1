@@ -43,6 +43,13 @@ while ($listener.IsListening) {
       continue
     }
 
+    # GitHub Pages sirve /cv desde cv.html, y la web se enlaza asi desde que
+    # tiene dominio propio. Se imita aqui para que el preview local se comporte
+    # igual que produccion y no haya que probar los enlaces solo en vivo.
+    if ((-not (Test-Path $filePath -PathType Leaf)) -and (Test-Path "$filePath.html" -PathType Leaf)) {
+      $filePath = "$filePath.html"
+    }
+
     if (Test-Path $filePath -PathType Leaf) {
       $ext = [System.IO.Path]::GetExtension($filePath).ToLower()
       $mime = $mimeMap[$ext]
