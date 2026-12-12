@@ -1,3 +1,15 @@
+// Los enlaces de la web ya no llevan .html, pero se sigue pudiendo entrar por
+// una direccion antigua: un marcador, el historial del navegador, el
+// autocompletado de la barra o un enlace repartido en un CV. En esos casos la
+// pagina es la correcta pero la barra ensena /cv.html. Se limpia aqui sin
+// recargar, para que la direccion que se ve, se copia y se comparte sea
+// siempre la buena. replaceState no anade entrada al historial, asi que el
+// boton de atras sigue comportandose igual.
+if (location.pathname.endsWith('.html')) {
+  const limpia = location.pathname.replace(/(?:\/index)?\.html$/, '') || '/';
+  history.replaceState(null, '', limpia + location.search + location.hash);
+}
+
 const menuToggle = document.querySelector('.menu-toggle');
 const siteMenu = document.getElementById('site-menu');
 const projectsMenu = document.getElementById('projects-menu');
