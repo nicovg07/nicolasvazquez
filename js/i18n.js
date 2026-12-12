@@ -63,6 +63,12 @@ const I18N_EN = {
   'cv.experienceTitle': 'Experience',
   'cv.experienceHint': 'click on each logo',
 
+  'cv.decathlonRole': 'Omnichannel Sales Advisor — Snow &amp; Mountain',
+  'cv.decathlonMeta': 'Dec 2026 – Jan 2027 · Gijón, Spain',
+  'cv.decathlonDesc': 'Advisory selling and store operations during the snow season.',
+  'cv.decathlonPoint1': '<strong>Customer service:</strong> technical advice on mountain and snow equipment tailored to each athlete.',
+  'cv.decathlonPoint2': '<strong>Omnichannel retail operations:</strong> managing in-store and online sales (Click &amp; Collect, online orders and returns).',
+  'cv.decathlonPoint3': '<strong>Stock and merchandising:</strong> replenishment, shelf organisation and product availability during peak season.',
   'cv.alesRole': 'Prototype Department — Training Placement (100 h)',
   'cv.alesMeta': 'Nov 2026 · Gijón, Spain',
   'cv.alesDesc': 'Prototyping for points of sale and retail spaces.',
