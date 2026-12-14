@@ -75,7 +75,10 @@ function setAttr(attrs, name, value) {
 }
 
 function build(page) {
-  let html = fs.readFileSync(path.join(ROOT, page + '.html'), 'utf8');
+  // Se normalizan los saltos de linea: git esta con core.autocrlf, asi que en
+  // Windows el HTML puede venir con CRLF y los bloques que se buscan abajo
+  // llevan \n. Sin esto el generador falla segun quien haya tocado el archivo.
+  let html = fs.readFileSync(path.join(ROOT, page + '.html'), 'utf8').replace(/\r\n/g, '\n');
   const missing = [];
   const tr = (key) => {
     if (typeof EN[key] === 'string') return EN[key];

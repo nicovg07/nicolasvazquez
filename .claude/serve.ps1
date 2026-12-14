@@ -37,6 +37,20 @@ while ($listener.IsListening) {
     $filePath = Join-Path $Root ($localPath.TrimStart("/"))
     $filePath = [System.IO.Path]::GetFullPath($filePath)
 
+    # Pages sirve /en/ desde /en/index.html, y redirige /en a /en/. Sin esto
+    # la version inglesa daba 404 en el preview aunque en vivo funcione.
+    # Ojo: Windows no distingue mayusculas, asi que /cv encuentra la carpeta
+    # CV/ antes que cv.html. Pages si las distingue, asi que la pagina manda.
+    if ((Test-Path $filePath -PathType Container) -and (-not (Test-Path "$filePath.html" -PathType Leaf))) {
+      if (-not $localPath.EndsWith("/")) {
+        $response.StatusCode = 301
+        $response.RedirectLocation = $localPath + "/"
+        $response.Close()
+        continue
+      }
+      $filePath = Join-Path $filePath "index.html"
+    }
+
     if (-not $filePath.StartsWith([System.IO.Path]::GetFullPath($Root))) {
       $response.StatusCode = 403
       $response.Close()
