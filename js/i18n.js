@@ -105,6 +105,9 @@ const I18N_EN = {
   'cv.zerotekPoint3': 'Implementation of visual identity according to client needs.',
 
   'cv.educationTitle': 'Education',
+  'cv.masterDegree': "Master's Degree in Occupational Risk Prevention",
+  'cv.masterUniversity': 'Nebrija University',
+  'cv.masterMeta': 'Oct 2026 – Jun 2027',
   'cv.degree': "Bachelor's Degree in Industrial Design and<br>Product Development Engineering",
   'cv.university': 'University of Valladolid',
   'cv.tfgLink': 'Final Degree Project: «Beauty and speed: automotive design as aesthetic expression»',

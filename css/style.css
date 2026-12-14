@@ -3502,6 +3502,29 @@ button.about-cta-link {
   object-fit: contain;
 }
 
+/* El logotipo de Nebrija es muy apaisado (188x64). A 40 px de alto ocupa una
+   mancha parecida a la del escudo de la UVa, que es cuadrado de 56. */
+.education-logo-nebrija {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* El titulo del master es largo y no lleva <br> fijo: con un salto forzado,
+   en movil se quedaba una palabra sola en su linea. Asi el navegador reparte
+   las lineas por igual en cada ancho. Donde no se soporte, fluye normal. */
+.education-degree-equilibrado {
+  text-wrap: balance;
+}
+
+/* Dos titulaciones en la misma seccion: aire y una linea fina entre ellas,
+   para que no se lean como una sola tarjeta larga. */
+.education-card + .education-card {
+  margin-top: 52px;
+  padding-top: 52px;
+  border-top: 1px solid rgba(17, 17, 17, 0.14);
+}
+
 .education-degree {
   margin: 0;
   font-size: clamp(22px, 3.2vw, 32px);
