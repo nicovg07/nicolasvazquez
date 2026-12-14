@@ -40,12 +40,12 @@ const I18N_EN = {
 
   /* --- Inicio ---------------------------------------------------------- */
   'home.docTitle': 'Nicolás Vázquez García — Industrial Design Engineer',
-  'home.docDesc': 'Portfolio of Nicolás Vázquez García, industrial design and product development engineer.',
+  'home.docDesc': 'Portfolio of Nicolás Vázquez García, industrial design and product development engineer based in Asturias, Spain. Award-winning packaging and 3D modelling.',
   'home.subtitle': 'Industrial Design and<br> Product Development Engineer',
 
   /* --- CV -------------------------------------------------------------- */
-  'cv.docTitle': 'CV — Nicolás Vázquez García',
-  'cv.docDesc': 'CV of Nicolás Vázquez García, industrial design and product development engineer.',
+  'cv.docTitle': 'CV — Nicolás Vázquez García, industrial design engineer',
+  'cv.docDesc': "CV of Nicolás Vázquez García: a degree in Industrial Design Engineering, an internship at Renault, packaging awards and a master's in progress.",
   'cv.profileTitle': 'Professional profile',
   'cv.profileText': '<strong>Industrial Design and Product Development Engineer</strong> with experience in <strong>automotive</strong> and technical engineering, looking to take the next step towards the <strong>retail</strong> sector or <strong>product design</strong> in its purest form. I combine <strong>technical rigour, project management and precise documentation</strong> with a strong sensitivity for <strong>form, function and the user/client experience</strong>. <strong>Proactive, adaptable and team-oriented</strong>. Based in Asturias, with <strong>full availability for national and international mobility</strong>.',
 
@@ -127,8 +127,8 @@ const I18N_EN = {
   'cv.downloadEn': 'CV in English',
 
   /* --- Sobre mí -------------------------------------------------------- */
-  'about.docTitle': 'About me — Nicolás Vázquez García',
-  'about.docDesc': 'About Nicolás Vázquez García, industrial design and product development engineer.',
+  'about.docTitle': 'About me — Nicolás Vázquez García, industrial design',
+  'about.docDesc': "Who is behind the portfolio: the training, the way of working and the interests that feed Nicolás Vázquez García's eye as an industrial designer.",
   'about.tag': 'About me',
   'about.heroWord1': 'Born',
   'about.heroWord2': 'to',
@@ -183,8 +183,8 @@ const I18N_EN = {
   'about.altShot15': 'Classic off-roader on a mountain track',
 
   /* --- Contacto -------------------------------------------------------- */
-  'contact.docTitle': 'Contact — Nicolás Vázquez García',
-  'contact.docDesc': 'Get in touch with Nicolás Vázquez García, industrial design and product development engineer.',
+  'contact.docTitle': 'Contact — Nicolás Vázquez García, industrial design',
+  'contact.docDesc': 'Get in touch with Nicolás Vázquez García, industrial design and product development engineer in Gijón, Spain, open to national and international roles.',
   'contact.title': "Let's talk!",
   'contact.subtitle': 'Industrial Design and Product Development Engineer.<br>Eager to learn and take on new challenges.',
   'contact.mail': 'Email',
@@ -193,7 +193,7 @@ const I18N_EN = {
 
   /* --- TFG (portada) --------------------------------------------------- */
   'tfg.docTitle': 'Final Degree Project — Nicolás Vázquez García',
-  'tfg.docDesc': 'Final Degree Project by Nicolás Vázquez García: Beauty and speed, automotive design as aesthetic expression.',
+  'tfg.docDesc': 'Final Degree Project by Nicolás Vázquez García: Beauty and speed, automotive design as aesthetic expression. A book in three parts.',
   'tfg.eyebrow': 'Final Degree Project · Industrial Design and Product Development Engineering · University of Valladolid',
   'tfg.title': 'Beauty and speed<span>automotive design as aesthetic expression</span>',
   'tfg.thesis': 'Automotive beauty is not an ornament, but the direct result of solving physical and mechanical challenges: aesthetics is the consequence of brilliant engineering.',
@@ -224,7 +224,7 @@ const I18N_EN = {
   'tfg.galleryTitle': 'Complete gallery of the book',
 
   /* --- TFG · Bloque 01 ------------------------------------------------- */
-  'cars.docTitle': "The people's cars — Final Degree Project — Nicolás Vázquez García",
+  'cars.docTitle': "The people's cars — Nicolás Vázquez García",
   'cars.docDesc': 'Beetle, Citroën 2CV, Fiat 500 and Mini: how post-war scarcity produced four of the finest designs in automotive history.',
   'cars.eyebrow': 'Block 01 of 03',
   'cars.title': "The people's cars",
@@ -243,7 +243,7 @@ const I18N_EN = {
   'cars.altCard4': 'Classic Mini kicking up snow',
 
   /* --- TFG · Bloque 02 ------------------------------------------------- */
-  'speed.docTitle': 'Icons of speed — Final Degree Project — Nicolás Vázquez García',
+  'speed.docTitle': 'Icons of speed: E-Type, GTO, Miura — Nicolás Vázquez García',
   'speed.docDesc': 'Jaguar E-Type, Ferrari 250 GTO and Lamborghini Miura: three radically different ways of sculpting speed in the 1960s.',
   'speed.eyebrow': 'Block 02 of 03',
   'speed.title': 'Icons of speed. The 1960s',
@@ -263,8 +263,8 @@ const I18N_EN = {
   'speed.altCard3': 'Yellow Lamborghini Miura with the bonnet flaps open',
 
   /* --- TFG · Bloque 03 ------------------------------------------------- */
-  'object.docTitle': 'Influence as an industrial object — Final Degree Project — Nicolás Vázquez García',
-  'object.docDesc': "From Steve McQueen's watches to the BMW headquarters in Munich: how the aesthetics of the 1960s sports car spread to watchmaking, accessories and architecture.",
+  'object.docTitle': 'Influence as an industrial object — Nicolás Vázquez García',
+  'object.docDesc': "From Steve McQueen's watches to BMW's Munich headquarters: how 1960s sports car aesthetics spread to watchmaking, accessories and architecture.",
   'object.eyebrow': 'Block 03 of 03',
   'object.title': 'Influence as an industrial object',
   'object.lead': "From Steve McQueen's watches to the BMW headquarters: when the aesthetics of the engine spread to everything else.",
@@ -420,8 +420,8 @@ const I18N_EN = {
   'rail.highlight5': '<strong>Customisable.</strong> The solid boards take corporate logos and labelling.',
 
   /* --- 3DS Max Rendering ----------------------------------------------- */
-  'render.docTitle': '3DS Max Rendering — Nicolás Vázquez García',
-  'render.docDesc': '3DS Max Rendering project by Nicolás Vázquez García, industrial design and product development engineer.',
+  'render.docTitle': '3DS Max: product rendering — Nicolás Vázquez García',
+  'render.docDesc': 'A lighting and materials study in 3DS Max: one product scene rendered at seven times of day, from sunrise to full night.',
   'render.badge': '3D Render without AI',
   'render.copy': 'Rendering and interior design projects developed for the Computer Graphics course using <strong>Autodesk 3ds Max</strong>. A 100% traditional piece of work predating the arrival of generative AI tools, focused on mastering lighting, material detailing and 3D spatial composition.',
   'render.meta1': 'Autodesk 3ds Max',
