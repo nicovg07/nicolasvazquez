@@ -437,7 +437,14 @@ body.lightbox-open {
   font-weight: 700;
 }
 
+/* ES/EN son enlaces a la otra version de la pagina (antes eran botones que
+   traducian con JS). Se fijan tamano, peso e interlineado a los que tenia el
+   boton por defecto, para que el selector se vea exactamente igual que antes. */
 .lang-option {
+  display: inline-block;
+  font-size: 13.333px;
+  font-weight: 400;
+  line-height: normal;
   background: none;
   border: none;
   padding: 4px 2px;

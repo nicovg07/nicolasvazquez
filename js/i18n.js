@@ -1,6 +1,7 @@
-/* Traducción ES/EN sin duplicar páginas.
-   El español vive en el HTML (es la fuente de verdad) y se memoriza al cargar;
-   aquí abajo solo está el inglés. Cada texto traducible lleva un data-i18n:
+/* Textos en ingles de la web.
+   El espanol vive en el HTML (es la fuente de verdad). El ingles se escribe
+   aqui y tools/build-en.mjs lo vuelca en paginas reales bajo /en/, para que
+   Google pueda indexarlas. Cada texto traducible lleva un data-i18n:
 
      data-i18n            -> contenido del elemento (admite <strong>, <br>)
      data-i18n-alt        -> atributo alt
@@ -9,8 +10,8 @@
      data-i18n-step-*     -> data-step-title / data-step-text (Rail Folding)
      data-i18n-light-name -> data-light-name (3DS Max)
 
-   Este archivo se carga ANTES que main.js para que los widgets que leen esos
-   data-* al inicializarse ya encuentren el idioma correcto. */
+   Si cambias un texto aqui o en el HTML en espanol, vuelve a generar el
+   ingles con:  node tools/build-en.mjs */
 
 const I18N_EN = {
 
@@ -457,60 +458,13 @@ const I18N_EN = {
   'render.shot4Aria': 'Enlarge: detail of the wooden structure'
 };
 
+/* En el navegador ya no se traduce nada: cada idioma tiene su URL. Esto solo
+   recuerda la eleccion del visitante y, si vuelve por la otra version, le
+   lleva a la suya. Google no guarda nada entre visitas, asi que siempre ve
+   la pagina tal cual. */
 (function () {
   const STORAGE_KEY = 'nvg-lang';
-
-  /* Copia del español tal y como venía en el HTML, para poder volver a él
-     sin tener que repetirlo aquí. Se llena una sola vez, al cargar. */
-  const original = new Map();
-  let snapshotTaken = false;
-
-  /* Cada canal dice de qué atributo (o del contenido) se encarga. */
-  const CHANNELS = [
-    { attr: 'data-i18n', apply: (el, v) => { el.innerHTML = v; }, read: (el) => el.innerHTML },
-    { attr: 'data-i18n-alt', apply: (el, v) => el.setAttribute('alt', v), read: (el) => el.getAttribute('alt') },
-    { attr: 'data-i18n-aria', apply: (el, v) => el.setAttribute('aria-label', v), read: (el) => el.getAttribute('aria-label') },
-    { attr: 'data-i18n-content', apply: (el, v) => el.setAttribute('content', v), read: (el) => el.getAttribute('content') },
-    { attr: 'data-i18n-step-title', apply: (el, v) => el.setAttribute('data-step-title', v), read: (el) => el.getAttribute('data-step-title') },
-    { attr: 'data-i18n-step-text', apply: (el, v) => el.setAttribute('data-step-text', v), read: (el) => el.getAttribute('data-step-text') },
-    { attr: 'data-i18n-light-name', apply: (el, v) => el.setAttribute('data-light-name', v), read: (el) => el.getAttribute('data-light-name') }
-  ];
-
-  function snapshot() {
-    if (snapshotTaken) return;
-    CHANNELS.forEach((channel) => {
-      document.querySelectorAll('[' + channel.attr + ']').forEach((el) => {
-        if (!original.has(el)) original.set(el, {});
-        original.get(el)[channel.attr] = channel.read(el);
-      });
-    });
-    snapshotTaken = true;
-  }
-
-  function apply(lang) {
-    snapshot();
-
-    CHANNELS.forEach((channel) => {
-      document.querySelectorAll('[' + channel.attr + ']').forEach((el) => {
-        const key = el.getAttribute(channel.attr);
-        // Si falta la traducción se deja el español: mejor eso que un hueco.
-        const value = lang === 'en' ? I18N_EN[key] : (original.get(el) || {})[channel.attr];
-        if (typeof value === 'string') channel.apply(el, value);
-      });
-    });
-
-    document.documentElement.lang = lang;
-
-    document.querySelectorAll('[data-lang]').forEach((btn) => {
-      const isActive = btn.getAttribute('data-lang') === lang;
-      btn.classList.toggle('is-active', isActive);
-      btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-    });
-
-    // Los widgets que copian estos data-* a pantalla (pasos del plegado,
-    // selector de luz) necesitan repintarse tras el cambio.
-    document.dispatchEvent(new CustomEvent('i18n:change', { detail: { lang: lang } }));
-  }
+  const pageLang = document.documentElement.lang === 'en' ? 'en' : 'es';
 
   let stored = null;
   try {
@@ -519,26 +473,23 @@ const I18N_EN = {
     /* Modo privado o cookies bloqueadas: se sigue sin recordar el idioma. */
   }
 
-  const initial = stored === 'en' ? 'en' : 'es';
-  if (initial !== 'es') apply(initial);
-  else snapshot();
+  if ((stored === 'es' || stored === 'en') && stored !== pageLang) {
+    const other = document.querySelector('link[rel="alternate"][hreflang="' + stored + '"]');
+    if (other) {
+      const target = new URL(other.getAttribute('href'), location.href);
+      // Se respeta el dominio en el que se esta (preview local incluido).
+      location.replace(target.pathname + location.search + location.hash);
+      return;
+    }
+  }
 
   document.addEventListener('click', (event) => {
-    const btn = event.target.closest('[data-lang]');
-    if (!btn) return;
-    const lang = btn.getAttribute('data-lang');
+    const link = event.target.closest('[data-lang]');
+    if (!link) return;
     try {
-      localStorage.setItem(STORAGE_KEY, lang);
+      localStorage.setItem(STORAGE_KEY, link.getAttribute('data-lang'));
     } catch (err) {
-      /* Sin persistencia, pero el cambio en pantalla sí funciona. */
+      /* Sin persistencia, pero el enlace lleva igual a la otra version. */
     }
-    apply(lang);
-  });
-
-  // Estado inicial de los botones ES/EN aunque no se haya traducido nada.
-  document.querySelectorAll('[data-lang]').forEach((btn) => {
-    const isActive = btn.getAttribute('data-lang') === initial;
-    btn.classList.toggle('is-active', isActive);
-    btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
   });
 })();

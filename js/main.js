@@ -6,7 +6,8 @@
 // siempre la buena. replaceState no anade entrada al historial, asi que el
 // boton de atras sigue comportandose igual.
 if (location.pathname.endsWith('.html')) {
-  const limpia = location.pathname.replace(/(?:\/index)?\.html$/, '') || '/';
+  // /en/index.html queda en /en/ (no en /en), que es la URL canonica.
+  const limpia = location.pathname.replace(/index\.html$/, '').replace(/\.html$/, '') || '/';
   history.replaceState(null, '', limpia + location.search + location.hash);
 }
 
@@ -74,7 +75,9 @@ document.addEventListener('keydown', (event) => {
 // reducen ambas al mismo nombre para que el menu marque bien donde estas.
 const nombrePagina = (ruta) => {
   const sinAncla = (ruta || '').split(/[?#]/)[0];
-  return sinAncla.split('/').pop().replace(/\.html$/, '') || 'index';
+  const nombre = sinAncla.split('/').pop().replace(/\.html$/, '');
+  // La portada inglesa es /en/; si alguien escribe /en sin barra, tambien.
+  return (nombre === '' || nombre === 'en') ? 'index' : nombre;
 };
 
 const currentPage = nombrePagina(location.pathname);
