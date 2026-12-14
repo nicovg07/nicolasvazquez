@@ -3347,6 +3347,13 @@ button.about-cta-link {
    que sea un bloque de color macizo, como ZeroTeK, se le baja un 10% mas:
    pesa mas a la vista que una marca calada del mismo tamano. */
 .job-tab-logo {
+  /* Los width/height del HTML estan para que el navegador reserve el hueco
+     antes de bajar la imagen. Pero cuentan como tamano fijo, y junto a los dos
+     max-* de abajo se aplican por separado: la caja se estiraba hasta ser casi
+     cuadrada (Decathlon pasaba de 32 a 112 px de alto). Con auto manda otra vez
+     la proporcion real y la fila queda como estaba. */
+  width: auto;
+  height: auto;
   max-width: calc(var(--logo) * 100%);
   max-height: calc(var(--logo) * 100%);
   object-fit: contain;
@@ -3643,6 +3650,11 @@ button.about-cta-link {
 }
 
 .software-card-icon {
+  /* Mismo caso que .job-tab-logo: sin estos auto, los width/height del HTML
+     estiran la caja hasta el cuadrado de 68x68 y los iconos apaisados
+     (SolidWorks, CATIA) dejan de alinearse con el resto. */
+  width: auto;
+  height: auto;
   max-width: 68px;
   max-height: 68px;
   object-fit: contain;
