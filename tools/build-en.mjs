@@ -130,6 +130,16 @@ function build(page) {
       const v = getAttr(a, attr);
       if (v !== null) a = setAttr(a, attr, enPath(v));
     }
+    // srcset: lista de "url descriptor" separada por comas; cada url se
+    // reescribe igual que un src, o en /en/ apuntaria a /en/imagenes/...
+    const ss = getAttr(a, 'srcset');
+    if (ss !== null) {
+      const fixed = ss.split(',').map(part => {
+        const [url, ...desc] = part.trim().split(/\s+/);
+        return [enPath(url), ...desc].join(' ');
+      }).join(', ');
+      a = setAttr(a, 'srcset', fixed);
+    }
     return '<' + tag + a + selfClose + '>';
   });
 
